@@ -8,8 +8,8 @@ if (!app) {
 app.innerHTML = `
   <div class="toolbar">
     <div>
-      <h1>Fiche d'intervention condensée</h1>
-      <p>Version 1 page A4 — remplissez puis imprimez.</p>
+      <h1>Fiche d'intervention — 1 page A4</h1>
+      <p>À l'impression : marges « Aucune / None » et désactiver en-têtes/pieds de page.</p>
     </div>
     <div class="actions">
       <button type="button" class="btn-ghost" id="btn-reset">Réinitialiser</button>
@@ -33,11 +33,11 @@ app.innerHTML = `
           <input id="date" name="date" type="date" />
         </div>
         <div class="field">
-          <label for="arrivee">Heure d'arrivée</label>
+          <label for="arrivee">Arrivée</label>
           <input id="arrivee" name="arrivee" type="time" />
         </div>
         <div class="field">
-          <label for="depart">Heure de départ</label>
+          <label for="depart">Départ</label>
           <input id="depart" name="depart" type="time" />
         </div>
       </div>
@@ -62,7 +62,7 @@ app.innerHTML = `
           <input id="tech" name="tech" />
         </div>
       </div>
-      <div class="compact-grid" style="margin-top: 2mm">
+      <div class="compact-grid">
         <div class="field">
           <label for="adresse">Adresse</label>
           <input id="adresse" name="adresse" />
@@ -83,18 +83,31 @@ app.innerHTML = `
         <h3 class="section-title">Équipement & nature</h3>
         <span class="section-num">3–4</span>
       </div>
-      <div class="field" style="margin-bottom: 2mm">
-        <span class="section-label">Type de matériel</span>
-        <div class="checks" style="margin-top: 1mm">
-          ${check("mat-pc", "Ordinateur")}
-          ${check("mat-print", "Imprimante")}
-          ${check("mat-copy", "Photocopieur")}
-          ${check("mat-srv", "Serveur")}
-          ${check("mat-net", "Réseau / Switch")}
-          ${check("mat-autre", "Autre")}
+      <div class="split-checks">
+        <div class="field">
+          <span class="section-label">Type de matériel</span>
+          <div class="checks" style="margin-top: 0.8mm">
+            ${check("mat-pc", "Ordinateur")}
+            ${check("mat-print", "Imprimante")}
+            ${check("mat-copy", "Photocopieur")}
+            ${check("mat-srv", "Serveur")}
+            ${check("mat-net", "Réseau / Switch")}
+            ${check("mat-autre", "Autre")}
+          </div>
+        </div>
+        <div class="field">
+          <span class="section-label">Nature</span>
+          <div class="checks" style="margin-top: 0.8mm">
+            ${check("nat-dep", "Dépannage")}
+            ${check("nat-maint", "Maintenance")}
+            ${check("nat-inst", "Installation")}
+            ${check("nat-conf", "Configuration")}
+            ${check("nat-form", "Formation")}
+            ${check("nat-autre", "Autre")}
+          </div>
         </div>
       </div>
-      <div class="inline-fields">
+      <div class="row-4" style="margin-top: 1.5mm">
         <div class="field">
           <label for="marque">Marque / Modèle</label>
           <input id="marque" name="marque" />
@@ -112,17 +125,6 @@ app.innerHTML = `
           <input id="inv" name="inv" />
         </div>
       </div>
-      <div class="field" style="margin-top: 2.5mm">
-        <span class="section-label">Nature de l'intervention</span>
-        <div class="checks" style="margin-top: 1mm">
-          ${check("nat-dep", "Dépannage")}
-          ${check("nat-maint", "Maintenance")}
-          ${check("nat-inst", "Installation")}
-          ${check("nat-conf", "Configuration")}
-          ${check("nat-form", "Formation")}
-          ${check("nat-autre", "Autre")}
-        </div>
-      </div>
     </section>
 
     <div class="row-2">
@@ -133,7 +135,7 @@ app.innerHTML = `
         </div>
         <div class="field">
           <label for="probleme" class="visually-hidden" style="position:absolute;left:-9999px">Problème</label>
-          <textarea id="probleme" name="probleme" rows="3" placeholder="Description du problème client…"></textarea>
+          <textarea id="probleme" name="probleme" class="tall" rows="2" placeholder="Description du problème…"></textarea>
         </div>
       </section>
       <section class="section">
@@ -143,7 +145,7 @@ app.innerHTML = `
         </div>
         <div class="field">
           <label for="diagnostic" class="visually-hidden" style="position:absolute;left:-9999px">Diagnostic</label>
-          <textarea id="diagnostic" name="diagnostic" rows="3" placeholder="Cause identifiée…"></textarea>
+          <textarea id="diagnostic" name="diagnostic" class="tall" rows="2" placeholder="Cause identifiée…"></textarea>
         </div>
       </section>
     </div>
@@ -155,12 +157,12 @@ app.innerHTML = `
       </div>
       <div class="field">
         <label for="travaux" class="visually-hidden" style="position:absolute;left:-9999px">Travaux</label>
-        <textarea id="travaux" name="travaux" rows="3" placeholder="Actions réalisées…"></textarea>
+        <textarea id="travaux" name="travaux" rows="2" placeholder="Actions réalisées…"></textarea>
       </div>
-      <div class="row-2" style="margin-top: 2mm; align-items: end">
+      <div class="row-2" style="margin-top: 1.2mm; align-items: end">
         <div class="field">
           <span class="section-label">Pièces remplacées</span>
-          <div class="checks" style="margin-top: 1mm">
+          <div class="checks" style="margin-top: 0.6mm">
             ${check("pieces-oui", "Oui")}
             ${check("pieces-non", "Non")}
           </div>
@@ -185,7 +187,7 @@ app.innerHTML = `
       </div>
       <div class="field">
         <label for="obs">Observations / recommandations</label>
-        <textarea id="obs" name="obs" rows="2"></textarea>
+        <textarea id="obs" name="obs" class="short" rows="1"></textarea>
       </div>
     </section>
 
@@ -202,7 +204,7 @@ app.innerHTML = `
       </div>
     </div>
 
-    <p class="footer-note">Document confidentiel — à conserver dans le dossier client · Format 1 page</p>
+    <p class="footer-note">Document confidentiel — à conserver dans le dossier client · Format 1 page A4</p>
   </form>
 `;
 
@@ -214,21 +216,23 @@ const form = document.querySelector<HTMLFormElement>("#fiche");
 const printBtn = document.querySelector<HTMLButtonElement>("#btn-print");
 const resetBtn = document.querySelector<HTMLButtonElement>("#btn-reset");
 
-printBtn?.addEventListener("click", () => window.print());
+printBtn?.addEventListener("click", () => {
+  // Hint the browser: prefer one page by ensuring sheet height is locked first
+  document.documentElement.style.height = "297mm";
+  window.print();
+});
 
 resetBtn?.addEventListener("click", () => {
   form?.reset();
   localStorage.removeItem("fiche-intervention");
 });
 
-// Persist draft locally
 const STORAGE_KEY = "fiche-intervention";
 
 function collect(): Record<string, string | boolean> {
   const data: Record<string, string | boolean> = {};
   if (!form) return data;
-  const elements = form.elements;
-  for (const el of Array.from(elements)) {
+  for (const el of Array.from(form.elements)) {
     if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) continue;
     if (!el.name) continue;
     if (el instanceof HTMLInputElement && el.type === "checkbox") {
@@ -269,7 +273,6 @@ form?.addEventListener("change", () => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
 });
 
-// Status checkboxes: keep a single selection
 form?.querySelectorAll<HTMLInputElement>('input[name="statut"]').forEach((box) => {
   box.addEventListener("change", () => {
     if (!box.checked) return;
@@ -280,7 +283,6 @@ form?.querySelectorAll<HTMLInputElement>('input[name="statut"]').forEach((box) =
   });
 });
 
-// Pièces Oui/Non exclusive
 const piecesOui = document.querySelector<HTMLInputElement>("#pieces-oui");
 const piecesNon = document.querySelector<HTMLInputElement>("#pieces-non");
 piecesOui?.addEventListener("change", () => {
