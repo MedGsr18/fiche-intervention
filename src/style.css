@@ -405,6 +405,7 @@ button {
   flex-direction: column;
   gap: 0;
   flex: 1 1 auto;
+  min-height: 42mm;
   border: 1px solid var(--line-soft);
   border-radius: 2px;
   overflow: hidden;
@@ -439,7 +440,9 @@ button {
 
 .equip-row {
   border-bottom: 1px solid var(--line-soft);
-  min-height: 7.5mm;
+  min-height: 8mm;
+  flex: 1 1 0;
+  align-items: stretch;
 }
 
 .equip-row:last-child {
@@ -448,6 +451,7 @@ button {
 
 .equip-row input {
   width: 100%;
+  height: 100%;
   border: none;
   border-right: 1px solid var(--line-soft);
   border-radius: 0;
@@ -455,7 +459,7 @@ button {
   font: inherit;
   font-size: 9px;
   color: var(--ink);
-  padding: 1.2mm 1.4mm;
+  padding: 1.4mm 1.4mm;
   outline: none;
   min-width: 0;
 }
