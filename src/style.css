@@ -333,11 +333,13 @@ button {
 }
 
 .sign-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
   gap: 3mm;
   margin-top: auto;
   flex-shrink: 0;
+  width: 100%;
 }
 
 .sign-box {
@@ -347,6 +349,8 @@ button {
   padding: 1.4mm 2mm;
   display: flex;
   flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .sign-box strong {
@@ -388,7 +392,8 @@ button {
   margin-top: 1mm;
 }
 
-@media (max-width: 860px) {
+/* Screen only — never collapse columns during print (A4 ≈ 794px) */
+@media screen and (max-width: 860px) {
   body {
     padding: 0.6rem 0.4rem 1.2rem;
   }
@@ -405,12 +410,15 @@ button {
   .row-2,
   .row-3,
   .row-4,
-  .sign-row,
   .compact-grid,
   .inline-fields,
   .meta-grid,
   .split-checks {
     grid-template-columns: 1fr;
+  }
+
+  .sign-row {
+    flex-direction: column;
   }
 }
 
@@ -455,7 +463,6 @@ button {
 
   .section,
   .sheet-header,
-  .sign-row,
   .row-2 {
     break-inside: auto;
     page-break-inside: auto;
@@ -479,8 +486,28 @@ button {
     height: 7.5mm !important;
   }
 
+  /* Keep both signature columns side by side on A4 */
+  .sign-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 3mm !important;
+    margin-top: 2mm !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
   .sign-box {
-    height: 15mm !important;
+    height: 14mm !important;
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+  }
+
+  .footer-note {
+    flex-shrink: 0 !important;
   }
 
   .brand-logo {
