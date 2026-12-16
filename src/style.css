@@ -3,8 +3,8 @@
   --muted: #5a6577;
   --line: #c5ccd6;
   --line-soft: #e4e8ee;
-  --accent: #0d6e6e;
-  --accent-soft: #e6f3f3;
+  --accent: #c4122f;
+  --accent-soft: #fde8eb;
   --paper: #f7f5f0;
   --sheet: #ffffff;
   --danger: #9b2c2c;
@@ -82,7 +82,7 @@ button {
 }
 
 .btn-primary:hover {
-  background: #0a5a5a;
+  background: #a30e26;
 }
 
 .btn-ghost {
@@ -124,31 +124,22 @@ button {
 .brand {
   display: flex;
   flex-direction: column;
-  gap: 0.6mm;
+  gap: 1mm;
+  min-width: 0;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.5mm;
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.brand-mark span {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 11mm;
+  max-width: 52mm;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .sheet-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -490,5 +481,12 @@ button {
 
   .sign-box {
     height: 15mm !important;
+  }
+
+  .brand-logo {
+    height: 10mm !important;
+    max-width: 48mm !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

@@ -20,7 +20,13 @@ app.innerHTML = `
   <form class="sheet" id="fiche" autocomplete="off">
     <header class="sheet-header">
       <div class="brand">
-        <div class="brand-mark"><span></span> Intervention terrain</div>
+        <img
+          class="brand-logo"
+          src="/logo-sas-informatique.png"
+          alt="SAS Informatique"
+          width="180"
+          height="69"
+        />
         <h2 class="sheet-title">Fiche d'intervention</h2>
       </div>
       <div class="meta-grid">
