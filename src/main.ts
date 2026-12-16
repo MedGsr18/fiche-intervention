@@ -32,19 +32,19 @@ app.innerHTML = `
       <div class="meta-grid">
         <div class="field">
           <label for="num">N° fiche</label>
-          <input id="num" name="num" placeholder="FI-2025-____" />
+          <input id="num" name="num" />
         </div>
         <div class="field">
           <label for="date">Date</label>
-          <input id="date" name="date" type="date" />
+          <input id="date" name="date" />
         </div>
         <div class="field">
           <label for="arrivee">Arrivée</label>
-          <input id="arrivee" name="arrivee" type="time" />
+          <input id="arrivee" name="arrivee" />
         </div>
         <div class="field">
           <label for="depart">Départ</label>
-          <input id="depart" name="depart" type="time" />
+          <input id="depart" name="depart" />
         </div>
       </div>
     </header>
@@ -84,14 +84,14 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-equip">
       <div class="section-head">
         <h3 class="section-title">Équipement & nature</h3>
         <span class="section-num">3–4</span>
       </div>
       <div class="split-checks">
         <div class="field">
-          <span class="section-label">Type de matériel</span>
+          <span class="section-label">Type de matériel (plusieurs possibles)</span>
           <div class="checks" style="margin-top: 0.8mm">
             ${check("mat-pc", "Ordinateur")}
             ${check("mat-print", "Imprimante")}
@@ -113,23 +113,18 @@ app.innerHTML = `
           </div>
         </div>
       </div>
-      <div class="row-4" style="margin-top: 1.5mm">
-        <div class="field">
-          <label for="marque">Marque / Modèle</label>
-          <input id="marque" name="marque" />
+      <div class="equip-table" aria-label="Liste des équipements">
+        <div class="equip-head" aria-hidden="true">
+          <span>Type / description</span>
+          <span>Marque / Modèle</span>
+          <span>N° Série</span>
+          <span>Système / OS</span>
+          <span>N° Inventaire</span>
         </div>
-        <div class="field">
-          <label for="serie">N° Série</label>
-          <input id="serie" name="serie" />
-        </div>
-        <div class="field">
-          <label for="os">Système / OS</label>
-          <input id="os" name="os" />
-        </div>
-        <div class="field">
-          <label for="inv">N° Inventaire</label>
-          <input id="inv" name="inv" />
-        </div>
+        ${equipRow(1)}
+        ${equipRow(2)}
+        ${equipRow(3)}
+        ${equipRow(4)}
       </div>
     </section>
 
@@ -141,7 +136,7 @@ app.innerHTML = `
         </div>
         <div class="field">
           <label for="probleme" class="visually-hidden" style="position:absolute;left:-9999px">Problème</label>
-          <textarea id="probleme" name="probleme" class="tall" rows="2" placeholder="Description du problème…"></textarea>
+          <textarea id="probleme" name="probleme" class="short" rows="2"></textarea>
         </div>
       </section>
       <section class="section">
@@ -151,7 +146,7 @@ app.innerHTML = `
         </div>
         <div class="field">
           <label for="diagnostic" class="visually-hidden" style="position:absolute;left:-9999px">Diagnostic</label>
-          <textarea id="diagnostic" name="diagnostic" class="tall" rows="2" placeholder="Cause identifiée…"></textarea>
+          <textarea id="diagnostic" name="diagnostic" class="short" rows="2"></textarea>
         </div>
       </section>
     </div>
@@ -163,7 +158,7 @@ app.innerHTML = `
       </div>
       <div class="field">
         <label for="travaux" class="visually-hidden" style="position:absolute;left:-9999px">Travaux</label>
-        <textarea id="travaux" name="travaux" rows="2" placeholder="Actions réalisées…"></textarea>
+        <textarea id="travaux" name="travaux" class="short" rows="2"></textarea>
       </div>
       <div class="row-2" style="margin-top: 1.2mm; align-items: end">
         <div class="field">
@@ -216,6 +211,18 @@ app.innerHTML = `
 
 function check(id: string, label: string): string {
   return `<label class="check"><input type="checkbox" id="${id}" name="${id}" /> ${label}</label>`;
+}
+
+function equipRow(n: number): string {
+  return `
+    <div class="equip-row">
+      <input name="eq${n}-type" aria-label="Équipement ${n} type" />
+      <input name="eq${n}-marque" aria-label="Équipement ${n} marque" />
+      <input name="eq${n}-serie" aria-label="Équipement ${n} série" />
+      <input name="eq${n}-os" aria-label="Équipement ${n} OS" />
+      <input name="eq${n}-inv" aria-label="Équipement ${n} inventaire" />
+    </div>
+  `;
 }
 
 const form = document.querySelector<HTMLFormElement>("#fiche");
