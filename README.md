@@ -18,6 +18,20 @@ Toutes les sections de la fiche d'origine sont regroupées :
 
 Le brouillon est sauvegardé automatiquement dans le navigateur.
 
+## Fichiers Office
+
+Formulaires vides prêts à remplir / imprimer :
+
+- [`public/Fiche_intervention_SAS.xlsx`](public/Fiche_intervention_SAS.xlsx) — Excel
+- [`public/Fiche_intervention_SAS.docx`](public/Fiche_intervention_SAS.docx) — Word
+
+Régénérer après modification du modèle :
+
+```bash
+pip install openpyxl python-docx Pillow
+python3 scripts/generate-forms.py
+```
+
 ## Lancer en local
 
 ```bash
@@ -25,7 +39,7 @@ npm install
 npm run dev -- --host 127.0.0.1 --port 3847
 ```
 
-Ouvrez l'URL affichée, remplissez la fiche, puis **Imprimer / PDF**.
+Ouvrez l'URL affichée, remplissez la fiche, puis **Imprimer / PDF**. Les boutons **Excel** et **Word** téléchargent les fichiers Office.
 
 ## Build
 

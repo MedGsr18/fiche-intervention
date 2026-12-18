@@ -95,6 +95,25 @@ button {
   background: var(--accent-soft);
 }
 
+a.link-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.82rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+a.link-btn:hover {
+  background: var(--accent-soft);
+  border-color: #e3a0ab;
+}
+
 /* Fixed A4 canvas — screen preview matches print */
 .sheet {
   width: 210mm;
@@ -517,7 +536,8 @@ button {
     print-color-adjust: exact;
   }
 
-  .toolbar {
+  .toolbar,
+  .link-btn {
     display: none !important;
   }
 

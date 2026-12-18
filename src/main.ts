@@ -12,6 +12,8 @@ app.innerHTML = `
       <p>À l'impression : marges « Aucune / None » et désactiver en-têtes/pieds de page.</p>
     </div>
     <div class="actions">
+      <a class="btn-ghost link-btn" href="/Fiche_intervention_SAS.xlsx" download>Excel</a>
+      <a class="btn-ghost link-btn" href="/Fiche_intervention_SAS.docx" download>Word</a>
       <button type="button" class="btn-ghost" id="btn-reset">Réinitialiser</button>
       <button type="button" class="btn-primary" id="btn-print">Imprimer / PDF</button>
     </div>
