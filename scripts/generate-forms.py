@@ -240,7 +240,7 @@ def build_excel() -> Path:
         r = 14 + i
         for a, b, _ in headers:
             merge_write(ws, (r, a), (r, b), "", border=thin)
-        ws.row_dimensions[r].height = 22
+        ws.row_dimensions[r].height = 16
 
     r = 18
     merge_write(
@@ -264,7 +264,7 @@ def build_excel() -> Path:
     for rr in range(19, 22):
         merge_write(ws, (rr, 1), (rr, 5), "", border=thin)
         merge_write(ws, (rr, 6), (rr, 10), "", border=thin)
-        ws.row_dimensions[rr].height = 18
+        ws.row_dimensions[rr].height = 28
 
     r = 22
     merge_write(
@@ -278,7 +278,7 @@ def build_excel() -> Path:
     )
     for rr in range(23, 26):
         merge_write(ws, (rr, 1), (rr, 10), "", border=thin)
-        ws.row_dimensions[rr].height = 18
+        ws.row_dimensions[rr].height = 26
 
     r = 26
     ws.cell(r, 1, "Pièces remplacées").font = label_font
@@ -531,7 +531,7 @@ def build_word() -> Path:
             cell = eq.cell(row, col)
             p = cell.paragraphs[0]
             clear_para(p)
-            p.add_run(" ").font.size = Pt(12)
+            p.add_run(" ").font.size = Pt(9)
             set_cell_border(cell)
 
     sp = doc.add_paragraph()
@@ -549,7 +549,7 @@ def build_word() -> Path:
         body = t56.cell(1, i)
         p = body.paragraphs[0]
         clear_para(p)
-        for _ in range(3):
+        for _ in range(6):
             body.add_paragraph().paragraph_format.space_after = Pt(0)
         set_cell_border(body)
 
@@ -561,7 +561,7 @@ def build_word() -> Path:
     body = t7.cell(0, 0)
     p = body.paragraphs[0]
     clear_para(p)
-    for _ in range(3):
+    for _ in range(6):
         body.add_paragraph().paragraph_format.space_after = Pt(0)
     set_cell_border(body)
     row = t7.cell(1, 0)

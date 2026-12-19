@@ -130,37 +130,37 @@ app.innerHTML = `
       </div>
     </section>
 
-    <div class="row-2">
-      <section class="section">
+    <div class="row-2 row-write">
+      <section class="section section-write">
         <div class="section-head">
           <h3 class="section-title">Problème signalé</h3>
           <span class="section-num">5</span>
         </div>
         <div class="field">
           <label for="probleme" class="visually-hidden" style="position:absolute;left:-9999px">Problème</label>
-          <textarea id="probleme" name="probleme" class="short" rows="2"></textarea>
+          <textarea id="probleme" name="probleme" class="write" rows="5"></textarea>
         </div>
       </section>
-      <section class="section">
+      <section class="section section-write">
         <div class="section-head">
           <h3 class="section-title">Diagnostic</h3>
           <span class="section-num">6</span>
         </div>
         <div class="field">
           <label for="diagnostic" class="visually-hidden" style="position:absolute;left:-9999px">Diagnostic</label>
-          <textarea id="diagnostic" name="diagnostic" class="short" rows="2"></textarea>
+          <textarea id="diagnostic" name="diagnostic" class="write" rows="5"></textarea>
         </div>
       </section>
     </div>
 
-    <section class="section">
+    <section class="section section-write section-travaux">
       <div class="section-head">
         <h3 class="section-title">Travaux effectués</h3>
         <span class="section-num">7</span>
       </div>
       <div class="field">
         <label for="travaux" class="visually-hidden" style="position:absolute;left:-9999px">Travaux</label>
-        <textarea id="travaux" name="travaux" class="short" rows="2"></textarea>
+        <textarea id="travaux" name="travaux" class="write" rows="5"></textarea>
       </div>
       <div class="row-2" style="margin-top: 1.2mm; align-items: end">
         <div class="field">
